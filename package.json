@@ -26,6 +26,7 @@
     "clean": "pnpm --filter @cruz/alert clean",
     "build": "node scripts/prepare-assets.mjs && pnpm --filter @cruz/alert build",
     "start": "electron .",
+    "start:linux": "electron . --no-sandbox",
     "dev": "node scripts/prepare-assets.mjs && pnpm --filter @cruz/alert dev",
     "typecheck": "node scripts/prepare-assets.mjs && pnpm --filter @cruz/alert typecheck",
     "test": "node scripts/prepare-assets.mjs && pnpm --filter @cruz/alert test",
