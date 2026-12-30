@@ -1,6 +1,6 @@
 # Cruz (source reconstruction)
 
-Private source reconstruction of the Windows Electron app shipped as
+Reconstruction of the Windows Electron app shipped as
 `Cruz-win-x64.zip` (`Cruz.exe` + `resources/app.asar`, Electron 45.7.0).
 
 Licensed under the **MIT License** (see [`LICENSE`](LICENSE)). Third-party
@@ -9,11 +9,9 @@ see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Main contributors
 
-- Alex (VagueRuler)
-- Cruz.exe contributors
-- EclipseGMD
-- Ryan
-- MonroeKernelWorks
+- Alex/Cruz.exe contributors (VagueRuler) = Original programmer of Cruz.exe
+- EclipseGMD/MonroeKernelWorks = Decompiler
+- Ryan = Helper in decompilation
 
 ## What this app actually is (and isn't)
 
@@ -55,8 +53,6 @@ The typed username stays in memory on the page and only fills local text placeho
 │   ├── prepare-assets.mjs           # Restores src/alert-icons/checkmark.png from assets-src
 │   ├── package.mjs                  # Builds Cruz-<win|linux>-<arch>/ and a flat .zip matching original layout
 │   └── compare-main-behavior.mjs    # Runs original vs rebuilt main.js in mocked Electron, diffs traces
-├── docs/
-│   └── REVERSE_ENGINEERING.md       # Full static analysis, fuse/PE report, quirks, symbol mapping
 ├── reference/                       # Verbatim text files extracted from original app.asar + hash manifest
 │   ├── original-package.json        # Exact root package.json from asar (291 bytes)
 │   ├── main.js                      # Original main-process bundle
@@ -145,6 +141,3 @@ code has no native dependencies.
   documented so you can decide what to change.
 - `pnpm-lock.yaml` is intentionally not committed; direct dependency versions are pinned exactly in
   `package.json` files. Run `pnpm install` to generate your own lockfile.
-
-For hashes, binary fuse analysis, IPC tables, and every quirk, read
-[`docs/REVERSE_ENGINEERING.md`](docs/REVERSE_ENGINEERING.md).
