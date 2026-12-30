@@ -1,0 +1,72 @@
+{
+  "sourceArchive": {
+    "driveFileId": "1rP0iq7P3yTPkC5_hH6AIv39A-JkMrc3B",
+    "name": "Cruz-win-x64.zip",
+    "sizeBytes": 153554656,
+    "sha256": "73cc7ad5b91bc3d85ad58fa4887f1c4ad2e329d20a0cf98258d6e1581750b508"
+  },
+  "executable": {
+    "name": "Cruz.exe",
+    "sizeBytes": 250777088,
+    "sha256": "7245ee12ba97b91c3ec050cce17044e09512a9dae0e70c5b2f7f0751f8ce0ee2",
+    "peTimestampUtc": "2026-12-09T02:21:03Z",
+    "versionInfo": {
+      "CompanyName": "GitHub, Inc.",
+      "FileDescription": "Electron",
+      "FileVersion": "45.7.0",
+      "InternalName": "electron.exe",
+      "OriginalFilename": "electron.exe",
+      "ProductName": "Electron",
+      "ProductVersion": "45.7.0",
+      "LegalCopyright": "Copyright (C) 2015 GitHub, Inc. All rights reserved."
+    },
+    "authenticodeSecurityDirectorySize": 0,
+    "electronFuses": {
+      "RunAsNode": true,
+      "EnableCookieEncryption": false,
+      "EnableNodeOptionsEnvironmentVariable": true,
+      "EnableNodeCliInspectArguments": true,
+      "EnableEmbeddedAsarIntegrityValidation": false,
+      "OnlyLoadAppFromAsar": false,
+      "LoadBrowserProcessSpecificV8Snapshot": false,
+      "GrantFileProtocolExtraPrivileges": true,
+      "WasmTrapHandlers": true
+    },
+    "embeddedAsarIntegrityJson": [
+      {
+        "file": "resources\\app.asar",
+        "alg": "SHA256",
+        "value": "6f0d5c3c68640cf5f2b4b1bdcfd37f7ebabca581227a2f87b98bc87e4acf3c38"
+      }
+    ],
+    "chromiumUserAgentVersion": "Chrome/156.0.8078.129",
+    "electronUserAgentVersion": "Electron/45.7.0",
+    "icon": "Stock Electron default icon (256x256 PNG/DIB group icon, unchanged)"
+  },
+  "asarFiles": {
+    "package.json": {
+      "size": 291,
+      "sha256": "9808482c403dbaf9c1226f1d0d0acaaca9e6a8dd975cd651f298d0c01e2f8e27"
+    },
+    "packages/frontend/alert/dist/assets/checkmark-Dg0b2O-p.png": {
+      "size": 59766,
+      "sha256": "fd47555adba90dbd9f2c581453562bebb319736d08d71443ff12bd9b9c59d69e"
+    },
+    "packages/frontend/alert/dist/assets/index-B3tKjWog.js": {
+      "size": 227360,
+      "sha256": "4018c3753ca7396462ec000e13a50230f41aefa9a7d105e69c3dff59796f797e"
+    },
+    "packages/frontend/alert/dist/index.html": {
+      "size": 1221,
+      "sha256": "130979daa2d82a415fc9a05d76a4d5f18882c8a9e477e3e2099e22ddbb7359fc"
+    },
+    "packages/frontend/alert/dist/main.js": {
+      "size": 2897,
+      "sha256": "34607be526d71b089116d25ae1bc32e5adc29d03ebd02dcf19510b6bb4499bfd"
+    },
+    "packages/frontend/alert/dist/preload.cjs": {
+      "size": 555,
+      "sha256": "6d3339ceabb8fe7fd663643a2ec541c07b0f4a61bde2886c470255593ea9de76"
+    }
+  }
+}

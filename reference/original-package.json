@@ -1,0 +1,13 @@
+{
+  "name": "cruz",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Cruz — Ghost-powered pnpm monorepo",
+  "engines": {
+    "node": ">=22.22.2",
+    "pnpm": ">=11.0.0"
+  },
+  "packageManager": "pnpm@11.7.0",
+  "main": "packages/frontend/alert/dist/main.js",
+  "type": "module"
+}
