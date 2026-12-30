@@ -148,10 +148,22 @@ node -v   # should print v22.24.0
 npm install -g pnpm@11.7.0
 pnpm --version
 
-# 3. Install, build, and run on Crostini
+# 3. Install and build (Electron 45 downloads its own binary lazily on first run,
+#    so node_modules/electron/install.js is what actually fetches dist/ + path.txt)
 pnpm install
 pnpm build
+node node_modules/electron/install.js
+
+# 4. Launch
 pnpm start:linux
+```
+
+If `node node_modules/electron/install.js` fails (or `pnpm start:linux` prints the generic
+`Electron failed to install correctly` message, which hides the underlying error), run the
+installer with stderr captured to a file so Node cannot drop buffered error output on exit:
+
+```sh
+node node_modules/electron/install.js > /tmp/el-install.log 2>&1; echo "exit=$?"; cat /tmp/el-install.log
 ```
 
 If Electron fails to launch due to missing shared libraries (e.g. `libnss3.so` or `libgtk-3.so`),
