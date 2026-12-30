@@ -7,9 +7,22 @@ Licensed under the **MIT License** (see [`LICENSE`](LICENSE)). Third-party
 components (Electron, Chromium, React) remain under their respective licenses;
 see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
+## Source
+
+The original file was found from a YouTube video uploaded on one Cruz's 
+channel titled, "I Made My OWN VIRUS..." (https://www.youtube.com/watch?v=Htj7uD1_xn8).
+
+Alex, also known as VagueRuler shown the Mega link that goes to the file
+(Timestamp 1:34)
+
+With the original source found, EclipseGMD and Ryan worked together to reveal
+the source code of the project, successfully, pulling its Electron comp's out.
+
+Instructions to build is below.
+
 ## Main contributors
 
-- Alex/Cruz.exe contributors (VagueRuler) = Original programmer of Cruz.exe
+- Alex (VagueRuler)/Cruz.exe contributors = Original programmer of Cruz.exe
 - EclipseGMD/MonroeKernelWorks = Decompiler
 - Ryan = Helper in decompilation
 
