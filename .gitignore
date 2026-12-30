@@ -1,0 +1,7 @@
+node_modules/
+dist/
+release/
+*.log
+.DS_Store
+pnpm-lock.yaml
+packages/frontend/alert/src/alert-icons/checkmark.png

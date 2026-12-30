@@ -1,0 +1,42 @@
+{
+  "name": "cruz",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "packages/frontend/*"
+  ],
+  "description": "Cruz — Ghost-powered pnpm monorepo",
+  "contributors": [
+    "Alex (VagueRuler)",
+    "Cruz.exe contributors",
+    "EclipseGMD",
+    "Ryan",
+    "MonroeKernelWorks"
+  ],
+  "engines": {
+    "node": ">=22.22.2",
+    "pnpm": ">=11.0.0"
+  },
+  "packageManager": "pnpm@11.7.0",
+  "main": "packages/frontend/alert/dist/main.js",
+  "type": "module",
+  "scripts": {
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "clean": "pnpm --filter @cruz/alert clean",
+    "build": "node scripts/prepare-assets.mjs && pnpm --filter @cruz/alert build",
+    "start": "electron .",
+    "dev": "node scripts/prepare-assets.mjs && pnpm --filter @cruz/alert dev",
+    "typecheck": "node scripts/prepare-assets.mjs && pnpm --filter @cruz/alert typecheck",
+    "test": "node scripts/prepare-assets.mjs && pnpm --filter @cruz/alert test",
+    "package:app": "pnpm build && node scripts/package.mjs",
+    "package:win": "pnpm build && node scripts/package.mjs --platform win32 --arch x64",
+    "package:linux": "pnpm build && node scripts/package.mjs --platform linux --arch x64"
+  },
+  "devDependencies": {
+    "@electron/asar": "4.3.4",
+    "@electron/packager": "20.3.1",
+    "electron": "45.7.0",
+    "yazl": "3.3.1"
+  }
+}
