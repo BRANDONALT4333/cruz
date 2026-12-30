@@ -120,10 +120,57 @@ pnpm build
 pnpm start
 ```
 
+### ChromeOS / Crostini (penguin terminal)
+
+Crostini usually lacks `pnpm` (and often has Debian's older Node.js, which pnpm 11 rejects).
+Install a user-local Node 22 LTS in `~/.local/node22` (no `sudo` needed) plus pnpm, then run with
+`start:linux` (`electron . --no-sandbox`, needed because Electron's SUID sandbox helper cannot
+run with root `4755` permissions inside Crostini's user namespace):
+
+```sh
+cd ~/cruz
+git pull
+
+# 1. User-local Node 22 LTS (auto-detects x86_64 vs ARM Chromebooks)
+ARCH=$(uname -m)
+case "$ARCH" in
+  x86_64)        NODE_ARCH="linux-x64" ;;
+  aarch64|arm64) NODE_ARCH="linux-arm64" ;;
+  *) echo "Unsupported arch: $ARCH"; exit 1 ;;
+esac
+mkdir -p ~/.local/node22
+curl -fsSL "https://nodejs.org/dist/v22.24.0/node-v22.24.0-${NODE_ARCH}.tar.gz" | tar -xz -C ~/.local/node22 --strip-components=1
+grep -q '.local/node22/bin' ~/.bashrc || echo 'export PATH="$HOME/.local/node22/bin:$PATH"' >> ~/.bashrc
+export PATH="$HOME/.local/node22/bin:$PATH"
+node -v   # should print v22.24.0
+
+# 2. Install pnpm 11.7.0 into the user-local Node prefix (no sudo)
+npm install -g pnpm@11.7.0
+pnpm --version
+
+# 3. Install, build, and run on Crostini
+pnpm install
+pnpm build
+pnpm start:linux
+```
+
+If Electron fails to launch due to missing shared libraries (e.g. `libnss3.so` or `libgtk-3.so`),
+install the desktop libraries with apt (Crostini allows `sudo`):
+
+```sh
+sudo apt-get update
+sudo apt-get install -y libgtk-3-0 libnss3 libgbm1 libasound2 libxss1 libxtst6
+# On Debian 13/trixie, use libasound2t64 instead of libasound2 if apt says libasound2 is not found.
+```
+
+If the window opens but is blank on Crostini's Wayland/X11 bridge, try:
+`pnpm exec electron . --no-sandbox --disable-gpu`.
+
 ### Other useful commands
 
 | Command | What it does |
 | --- | --- |
+| `pnpm start:linux` | Launch Electron with `--no-sandbox` (needed for Crostini / restricted Linux user namespaces) |
 | `pnpm dev` | Watch main, preload, and renderer; relaunch Electron when a rebuild finishes |
 | `pnpm typecheck` | Run `tsc --noEmit` across main, preload, renderer, config, and tests |
 | `pnpm test` | Run Vitest unit tests (config, templates, progress curve, timers, icon lookup, SSR output & escaping) |
