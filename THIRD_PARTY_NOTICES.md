@@ -26,6 +26,9 @@ Bundled and build-time third-party components remain under their own licenses:
 - `yazl` (MIT)
 - `@types/node`, `@types/react`, `@types/react-dom` (MIT)
 
+APACHE 2.0 LICENSE: https://opensource.org/license/apache-2.0
+MIT LICENSE: https://opensource.org/license/mit
+
 ## Original archive license provenance
 
 The shipped `app.asar` contained **no application-level `LICENSE` file** (only
