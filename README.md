@@ -17,7 +17,7 @@ Alex, also known as VagueRuler shown the Mega link that goes to the file (Timest
 With the original source found, EclipseGMD and Ryan worked together to reveal
 the source code of the project, successfully, pulling its Electron comp's out.
 
-Instructions is at `Requirements` and below.
+Instructions to run and build locally is located at `Requirements` and below.
 
 ## Main contributors
 
