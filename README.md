@@ -12,13 +12,12 @@ see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 The original file was found from a YouTube video uploaded on one Cruz's 
 channel titled, "I Made My OWN VIRUS..." (https://www.youtube.com/watch?v=Htj7uD1_xn8).
 
-Alex, also known as VagueRuler shown the Mega link that goes to the file
-(Timestamp 1:34)
+Alex, also known as VagueRuler shown the Mega link that goes to the file (Timestamp ~1:34)
 
 With the original source found, EclipseGMD and Ryan worked together to reveal
 the source code of the project, successfully, pulling its Electron comp's out.
 
-Instructions to build is below.
+Instructions is at `Requirements` and below.
 
 ## Main contributors
 
